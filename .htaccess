@@ -1,0 +1,23 @@
+# LPF Fútbol Xúper - Apache Config
+Options -Indexes
+DirectoryIndex index.php
+
+# Permissions for data directory
+<Files "*.json">
+    Order Allow,Deny
+    Deny from all
+</Files>
+
+# Cache headers for static assets
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 1 hour"
+    ExpiresByType application/javascript "access plus 1 hour"
+</IfModule>
+
+# CORS for API
+<IfModule mod_headers.c>
+    Header always set Access-Control-Allow-Origin "*"
+    Header always set Access-Control-Allow-Methods "GET, POST, PUT, OPTIONS"
+    Header always set Access-Control-Allow-Headers "Content-Type"
+</IfModule>

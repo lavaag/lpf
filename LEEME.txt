@@ -1,0 +1,50 @@
+====================================================
+  LPF FÚTBOL XÚPER - Instalación para Apache + PHP
+====================================================
+
+REQUISITOS:
+  - Apache 2.4+ con mod_rewrite y mod_headers habilitados
+  - PHP 7.4 o superior
+  - Tu SSL ya está configurado en Apache
+
+INSTALACIÓN (3 pasos):
+  1. Copiá TODOS estos archivos a tu carpeta htdocs de Apache
+     (normalmente C:\Apache24\htdocs\ o C:\xampp\htdocs\)
+
+  2. Asegurate que la carpeta "data/" tenga permisos de escritura
+     (click derecho → Propiedades → Seguridad → dar permisos al usuario Apache)
+
+  3. ¡Listo! Abrí https://lpffutbolxuper.hopto.org
+
+ESTRUCTURA DE ARCHIVOS:
+  index.php       → Página principal (streaming + chat)
+  admin.php       → Panel de administrador
+  api/
+    stream.php    → API para el stream
+    chat.php      → API para el chat
+  data/           → Aquí se guardan los datos (se crea automático)
+  .htaccess       → Configuración de Apache
+
+PANEL DE ADMINISTRADOR:
+  URL:      https://lpffutbolxuper.hopto.org/admin.php
+  Contraseña: admin123
+
+  Desde ahí podés:
+  - Cambiar el título del stream
+  - Poner la URL del stream (HLS .m3u8 recomendado)
+  - Activar/desactivar EN VIVO
+  - Cambiar la descripción
+
+TIPOS DE STREAM:
+  - HLS (.m3u8) → Recomendado para streaming en vivo con OBS
+  - MP4, WebM   → Para videos pregrabados
+  - Cualquier URL de stream directo
+
+CAMBIAR CONTRASEÑA DE ADMIN:
+  Abrí admin.php y cambiá: const PASS = 'admin123';
+
+PROBLEMA: "data/ no tiene permisos"
+  Ejecutá en CMD como administrador:
+    icacls C:\Apache24\htdocs\data /grant Everyone:F
+
+====================================================
